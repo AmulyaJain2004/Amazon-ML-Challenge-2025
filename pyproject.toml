@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amazon-smart-pricing"
+version = "2.0.0"
+description = "Multimodal product price prediction pipeline for Amazon ML Challenge 2025."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+
+dependencies = [
+    "torch",
+    "numpy",
+    "pandas",
+    "scikit-learn"
+]
+
+[project.optional-dependencies]
+vision = [
+    "torchvision",
+    "pillow",
+    "requests",
+    "tqdm"
+]
+
+dev = [
+    "pytest"
+]
+
+[project.urls]
+Repository = "https://github.com/Rishy-09/Amazon-ML-Challenge-2025"
+
+[tool.setuptools.packages.find]
+include = ["smart_pricing*", "training*", "evaluation*", "utils*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

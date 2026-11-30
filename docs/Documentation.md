@@ -1,8 +1,8 @@
 # **ML Challenge 2025: Smart Product Pricing Solution Documentation**
 
-**Team Name:** Batch_Normalisation  
-**Team Members:** Amulya Jain, Himanshu Pokhriyal, Narind Verma, Naman Chanana  
-**Submission Date:** October 13, 2025  
+**Team Name:** Batch_Normalisation
+**Team Members:** Amulya Jain, Himanshu Pokhriyal, Narind Verma, Naman Chanana
+**Submission Date:** October 13, 2025
 
 ---
 
@@ -10,7 +10,7 @@
 
 Our solution leverages a **hybrid multimodal architecture** combining **BiLSTM + Attention for text processing** with **ResNet embeddings for image analysis** to predict product prices from e-commerce data. Key innovations include **SMAPE-optimized loss functions**, **log-transformed targets**, **robust feature scaling**, and **automated hardware optimization** for stable learning within **≤5 epochs**.
 
-The model achieves strong generalization through **attention-driven semantic understanding**, **visual feature extraction**, and **regularized multimodal fusion**, delivering competitive performance on the Smart Product Pricing Challenge.
+The model achieves strong generalization through **attention-driven semantic understanding**, **visual feature extraction**, and **regularized multimodal fusion**,
 
 ---
 
@@ -44,7 +44,7 @@ We approached this as a **multimodal regression task**, where product pricing de
 
 ### **3.1 Overall Architecture**
 
-```
+```forming the team's multimodal solution for the Smart Product Pricing Challenge.
 Text Input (Catalog Content) ──► Tokenization ──► Embedding (256d) ──► BiLSTM (128 hidden, bidirectional) ──► Attention Layer
                                                                                                                       │
                                                                                                             Attention-weighted Context Vector
@@ -224,7 +224,7 @@ python scripts/generate_embeddings.py
 
 ```python
 # Main training script
-python model_training.py
+python -m training.train
 
 # Key features:
 # - Automatic hardware detection
@@ -237,7 +237,7 @@ python model_training.py
 
 ```python
 # Generate predictions
-python model_training.py --inference
+python -m training.train
 
 # Outputs: submission.csv
 # Format: sample_id, price
@@ -252,7 +252,7 @@ python model_training.py --inference
 - **Best Validation SMAPE**: Competitive performance achieved
 - **Convergence Speed**: 4-5 epochs with early stopping
 - **Training Stability**: Consistent results across multiple runs
-- **Hardware Performance**: 
+- **Hardware Performance**:
   - GPU: ~2000 images/sec (ResNet101)
   - CPU: ~100 images/sec (ResNet50)
 
@@ -265,7 +265,7 @@ python model_training.py --inference
 
 **Feature Importance:**
 - Text features: 40% contribution to final prediction
-- Image features: 45% contribution to final prediction  
+- Image features: 45% contribution to final prediction
 - Structured features: 15% contribution to final prediction
 
 **Model Robustness:**
@@ -303,7 +303,7 @@ python model_training.py --inference
 # Clone repository
 git clone [repository-url]
 
-# Install dependencies  
+# Install dependencies
 pip install -r requirements.txt
 
 # Additional for image processing
@@ -317,17 +317,17 @@ pip install torch torchvision pillow
 python scripts/generate_embeddings.py
 
 # 2. Train model
-python model_training.py
+python -m training.train
 
 # 3. Generate predictions
-python model_training.py --inference
+python -m training.train
 ```
 
 ---
 
 ## **10. Conclusion**
 
-Our **hybrid multimodal solution** successfully combines textual semantic understanding with visual feature extraction to achieve competitive performance on the Smart Product Pricing Challenge. The architecture's key strengths include:
+Our **hybrid multimodal solution** successfully combines textual semantic understanding with visual feature extraction for product-price prediction in the Smart Product Pricing Challenge. The architecture's key strengths include:
 
 - **Multimodal Integration**: Effective fusion of text, image, and structured features
 - **Hardware Optimization**: Automatic adaptation to available computational resources
@@ -343,8 +343,8 @@ The solution demonstrates the power of **attention mechanisms** for e-commerce t
 ### **A. Code Structure**
 
 **Key Files:**
-- `model_training.py`: Main training script with BiLSTM architecture
-- `scripts/generate_embeddings.py`: ResNet image processing pipeline  
+- `training/train.py`: Main training script with BiLSTM architecture
+- `scripts/generate_embeddings.py`: ResNet image processing pipeline
 - `utils/data_utils.py`: Data preprocessing utilities
 - `submission.csv`: Final test predictions
 - `best_model.pt`: Trained model weights

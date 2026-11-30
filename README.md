@@ -1,254 +1,268 @@
-# 🏆 ML Challenge 2025: Smart Product Pricing Solution
+# Amazon ML Challenge 2025 — Smart Product Pricing
 
-[![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://python.org)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-red.svg)](https://pytorch.org)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+Multimodal product-price prediction solution developed by **Team Batch_Normalisation** for Amazon ML Challenge 2025.
 
-## 🎯 Challenge Overview
+## Team
 
-**Team:** Batch_Normalisation  
-**Members:** Amulya Jain, Himanshu Pokhriyal, Narind Verma, Naman Chanana  
-**Submission:** Advanced BiLSTM + ResNet Multimodal Solution \
-**Achieved:** Rank **1565 out of 90,000 Teams** participated
+- Amulya Jain
+- Naman Chanana
+- Himanshu Pokhriyal
+- Narind Verma
 
-### Problem Statement
+**Recorded competition result:** Rank **1565**.
 
-Develop an ML solution that analyzes product catalog content and images to predict optimal product pricing in e-commerce. The challenge involves complex relationships between textual descriptions, visual features, and pricing dynamics.
+> This repository preserves and modernizes the team's original challenge solution. The original repository history and MIT copyright attribution to Amulya Jain are retained.
 
-### 🏅 Our Approach
+## Problem
 
-- **Hybrid Architecture**: BiLSTM + Attention for text + ResNet embeddings for images
-- **Advanced Features**: SMAPE-optimized loss, log-transformed targets, robust scaling
-- **Performance**: Achieved strong validation SMAPE within 50 epochs
-- **Innovation**: Multimodal fusion with attention-driven semantic understanding
+Predict product prices using:
 
-### 📊 Dataset Description
+- `catalog_content` — product title, description and product information
+- `image_link` — product image
+- engineered catalog features
+- visual embeddings
 
-| Column            | Description                                      | Type   |
-| ----------------- | ------------------------------------------------ | ------ |
-| `sample_id`       | Unique identifier for input sample               | String |
-| `catalog_content` | Product title, description, and IPQ concatenated | Text   |
-| `image_link`      | Public URL for product image download            | URL    |
-| `price`           | Product price (target variable - training only)  | Float  |
+The competition metric is **SMAPE (Symmetric Mean Absolute Percentage Error)**.
 
-## 🏗️ Project Structure
+## Solution
 
+The final pipeline combines two modalities.
+
+### Text branch
+
+Product catalog text is:
+
+1. cleaned and tokenized;
+2. mapped through a learned embedding layer;
+3. processed by a bidirectional LSTM;
+4. aggregated using learned attention.
+
+### Visual and numeric branch
+
+Product images are processed using an ImageNet-pretrained **ResNet101** feature extractor.
+
+Each image produces a **2048-dimensional embedding**.
+
+These embeddings are combined with engineered catalog features such as:
+
+- extracted product weight/value;
+- pack size;
+- encoded unit information.
+
+### Multimodal fusion
+
+The text representation and numeric/image representation are concatenated and passed through a dense regression head.
+
+The model predicts **log-transformed price**, with predictions converted back to the original price scale for evaluation and submission.
+
+## Model architecture
+
+Default training configuration:
+
+| Component               |          Value |
+| ----------------------- | -------------: |
+| Vocabulary limit        |         12,000 |
+| Text embedding          |            256 |
+| BiLSTM hidden size      |            128 |
+| Numeric hidden size     |            128 |
+| Maximum sequence length |            150 |
+| Image encoder           |      ResNet101 |
+| Image feature dimension |          2,048 |
+| Target                  | `log1p(price)` |
+| Evaluation              |          SMAPE |
+
+The canonical model implementation is:
+
+```text
+smart_pricing/model.py
 ```
+
+## Repository structure
+
+```text
 Amazon-ML-Challenge-2025/
-├── 📁 dataset/                      # Dataset files
-│   ├── train.csv                     # Training data (75k samples)
-│   ├── test.csv                      # Test data (75k samples)
-│   ├── sample_test.csv               # Sample test input
-│   └── sample_test_out.csv           # Sample output format
-├── 📁 scripts/                       # Core scripts
-│   ├── generate_embeddings.py        # ResNet image embeddings generator
-│   ├── download_images.py            # Image downloader
-│   └── image_downloader.py           # Advanced image downloader
-├── 📁 utils/                         # Utility modules
-│   ├── image_utils.py                # Image processing utilities
-│   └── __init__.py                   # Package initialization
-├── 📁 notebooks/                     # Analysis notebooks
-│   └── eda.ipynb                     # Exploratory Data Analysis
-├── 📁 architecture/                  # Architecture diagrams
-│   ├── architecture_overview.png     # Model 
-│   └── Smart Pricing.pdf             # Hackathon model architecture documentation
-├── 📁 images/                       # Downloaded images
-│   ├── train/                        # Training images
-│   └── test/                         # Test images
-├── 📁 docs/                         # All Documentations
-│   ├── Documentation.md              # Technical documentation of complete competition
-|   ├── generate_embeddings_guide.md  # Embeddings guide
-|   ├── image_downloader_guide.md     # Image downloading guide
-│   └── CONTRIBUTING.MD/              # For Contribution
-├── model_training.py                 # Main training script
-├── best_model.pt                     # Trained model weights
-├── submission.csv                    # Final predictions
-├── requirements.txt                  # Requirements and Dependency file
-├── .gitignore                        # Files which are not pushed
-├── .gitattributes                    # For gitlfs
-├── LICENSE                           # LICENSE FILE
-└── README.md                         # This file
+├── smart_pricing/
+│   ├── __init__.py
+│   ├── config.py
+│   └── model.py
+│
+├── training/
+│   ├── __init__.py
+│   └── train.py
+│
+├── evaluation/
+│   └── __init__.py
+│
+├── scripts/
+│   ├── download_images.py
+│   ├── generate_embeddings.py
+│   └── image_downloader.py
+│
+├── utils/
+│   ├── __init__.py
+│   └── image_utils.py
+│
+├── tests/
+│   └── test_model.py
+│
+├── notebooks/
+│   └── eda.ipynb
+│
+├── architecture/
+│   ├── architecture_overview.png
+│   └── Smart Pricing.pdf
+│
+├── dataset/
+│   ├── train.csv
+│   ├── test.csv
+│   ├── sample_test.csv
+│   └── sample_test_out.csv
+│
+├── docs/
+├── best_model.pt
+├── submission.csv
+├── pyproject.toml
+├── requirements.txt
+├── LICENSE
+└── README.md
 ```
 
-## 🚀 Quick Start
+## Trained checkpoint
 
-### Prerequisites
+The repository includes:
+
+```text
+best_model.pt
+```
+
+This is a real PyTorch training checkpoint containing at least:
+
+- model state;
+- optimizer state;
+- gradient-scaler state;
+- selected epoch;
+- best validation SMAPE recorded during training.
+
+The checkpoint is approximately **47 MB**.
+
+The original checkpoint predates the repository modernization and is not fully self-describing: preprocessing vocabulary, feature schema, scaler and calibration parameters were not embedded in the checkpoint.
+
+For that reason, the original preprocessing pipeline should be preserved when reproducing inference.
+
+## Image embeddings
+
+Generate image embeddings with:
 
 ```bash
-# Install dependencies
+python scripts/generate_embeddings.py
+```
+
+The pipeline uses ImageNet-pretrained ResNet models and defaults to **ResNet101 on GPU**, producing 2048-dimensional image representations.
+
+The generated files are:
+
+```text
+embeddings_columns_train.csv
+embeddings_columns_test.csv
+```
+
+A Kaggle copy of these precomputed features is maintained separately to avoid requiring users to regenerate all image embeddings.
+
+## Training
+
+Install the complete environment:
+
+```bash
 pip install -r requirements.txt
-
-# For image processing (optional but recommended)
-pip install torch torchvision pillow
 ```
 
-### 1. Download Images (Optional)
+Run training from the repository root:
 
 ```bash
-# Download sample images for testing
-python scripts/download_images.py
-
-# Or generate embeddings directly
-python scripts/generate_embeddings.py
+python -m training.train
 ```
 
-### 2. Train Model
+Full training can be computationally expensive.
+
+The modernization of this repository does **not** require or perform a new training run.
+
+## Testing
+
+For development:
 
 ```bash
-# Train the BiLSTM model
-python model_training.py
-
-# Model will be saved as best_model.pt
+pip install -e ".[dev]"
+pytest -v
 ```
 
-### 3. Generate Predictions
+The automated tests use a tiny synthetic model and do not train the competition model.
 
-```bash
-# Run inference on test set
-python model_training.py --inference
+GitHub Actions runs these checks automatically.
 
-# Output will be saved as submission.csv
+## Submission
+
+The repository preserves the generated competition submission:
+
+```text
+submission.csv
 ```
 
-## 🔬 Technical Approach
+with:
 
-### Model Architecture
-
-**Hybrid Multimodal Architecture:**
-
-- **Text Branch**: BiLSTM + Attention mechanism for catalog content
-- **Image Branch**: ResNet embeddings for visual features
-- **Fusion Layer**: Concatenated features → Dense layers → Price prediction
-
-### Key Features
-
-- **SMAPE-Optimized Loss**: Direct optimization of competition metric
-- **Log-Transformed Targets**: Handles skewed price distribution
-- **Robust Scaling**: Resistant to outliers and anomalies
-- **Attention Mechanism**: Focuses on price-relevant keywords
-- **Mixed Precision**: Fast GPU training with automatic optimization
-
-### Performance
-
-- **Validation SMAPE**: Competitive performance within 50 epochs
-- **Convergence**: Early stopping with gradient clipping
-- **Generalization**: Strong regularization prevents overfitting
-
-## 📊 Dataset Information
-
-| Metric               | Value                                            |
-| -------------------- | ------------------------------------------------ |
-| **Training Samples** | 75,000                                           |
-| **Test Samples**     | 75,000                                           |
-| **Features**         | Catalog content + Product images                 |
-| **Target**           | Product price (USD)                              |
-| **Evaluation**       | SMAPE (Symmetric Mean Absolute Percentage Error) |
-
-### Output Format
-
-CSV file with columns:
-
-- `sample_id`: Unique identifier matching test records
-- `price`: Predicted price (positive float values)
-
-## 🛠️ Advanced Usage
-
-### Image Embeddings
-
-```bash
-# Generate ResNet embeddings for all images
-python scripts/generate_embeddings.py
-
-# Embeddings saved to dataset/embeddings_columns_*.csv
+```text
+sample_id,price
 ```
 
-### Custom Training
+## Dataset
 
-```python
-from model_training import Config, train_model
+The original challenge data contains:
 
-# Modify configuration
-Config.EPOCHS = 100
-Config.BATCH_SIZE = 256
-Config.LR = 1e-3
+| Column            | Description                                        |
+| ----------------- | -------------------------------------------------- |
+| `sample_id`       | Unique product/sample identifier                   |
+| `catalog_content` | Product catalog text                               |
+| `image_link`      | Product image URL                                  |
+| `price`           | Training target; absent from competition test data |
 
-# Train with custom settings
-train_model()
-```
+Precomputed ResNet embeddings and challenge data used by the solution are also maintained in the associated Kaggle dataset.
 
-### Model Analysis
+## Attribution
 
-```python
-# Load trained model
-import torch
-model = torch.load('best_model.pt')
+This project was developed by **Team Batch_Normalisation**:
 
-# Analyze attention weights
-attention_weights = model.get_attention_weights(text_input)
-```
+- Amulya Jain
+- Himanshu Pokhriyal
+- Narind Verma
+- Naman Chanana
 
-## 📈 Results & Performance
+The repository originated from:
 
-### Validation Metrics
+https://github.com/AmulyaJain2004/Amazon-ML-Challenge-2025
 
-- **Best SMAPE**: Competitive performance
-- **Convergence**: 4-5 epochs with early stopping
-- **Stability**: Consistent results across multiple runs
+The maintained repository is:
 
-### Model Insights
+https://github.com/Rishy-09/Amazon-ML-Challenge-2025
 
-- **Attention Focus**: Keywords like "size", "quantity", "premium" receive high attention
-- **Image Importance**: Visual features contribute significantly to pricing
-- **Feature Engineering**: Log transformation crucial for stable learning
+The original Git history and authorship are intentionally preserved.
 
-## 🔧 Configuration
+## Project status
 
-Key parameters in `model_training.py`:
+This repository contains a historical competition solution that has subsequently been reorganized for clearer reuse, testing and documentation.
 
-```python
-class Config:
-    MAX_LEN = 150          # Text sequence length
-    VOCAB_SIZE = 12000     # Vocabulary size
-    EMBED_DIM = 256        # Embedding dimension
-    LSTM_HIDDEN = 128      # LSTM hidden size
-    BATCH_SIZE = 128       # Training batch size
-    EPOCHS = 50            # Maximum epochs
-    LR = 3e-4             # Learning rate
-```
+The modernization focuses on:
 
-## 📝 Submission Guidelines
+- preserving the trained checkpoint;
+- consolidating the canonical model architecture;
+- removing obsolete duplicate scripts;
+- improving reproducibility;
+- adding lightweight automated tests and CI;
+- documenting the image-embedding pipeline;
+- retaining original team attribution.
 
-1. **Format**: CSV with `sample_id` and `price` columns
-2. **Completeness**: All test samples must have predictions
-3. **Values**: Positive float prices only
-4. **Documentation**: Technical approach documentation required
+No new competition result or retrained checkpoint is claimed by the modernization.
 
-## 🚫 Academic Integrity
+## License
 
-**STRICTLY PROHIBITED:**
+The repository is distributed under the existing **MIT License**.
 
-- External price lookups from e-commerce sites
-- Web scraping for current market prices
-- Use of external pricing databases
-- Any data sources beyond provided dataset
-
-## 🤝 Contributing
-
-See `docs/CONTRIBUTING.md` for contribution guidelines.
-
-## 📄 License
-
-This project is licensed under the MIT License - see the `LICENSE` file for details.
-
-## 👥 Team
-
-**Batch_Normalisation**
-
-- [Amulya Jain](https://github.com/AmulyaJain2004)
-- [Himanshu Pokhriyal](https://github.com/hima-97435)
-- [Narind Verma](https://github.com/Narind1)
-- [Naman Chanana](https://github.com/Rishy-09)
-
----
-
-**🏆 Ready to predict prices like a pro? Let's build the future of e-commerce pricing!** 🚀
+Original copyright attribution is retained in [`LICENSE`](LICENSE).
