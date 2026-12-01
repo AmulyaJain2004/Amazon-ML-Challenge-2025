@@ -498,7 +498,7 @@ train_embeddings.to_csv('../dataset/embeddings_columns_train.csv', index=False)
 
 # Step 2: Use in training
 import pandas as pd
-from model_training import Config, train_model
+from training.train import Config, train_model
 
 # Load embeddings
 train_df = pd.read_csv('../dataset/train.csv')

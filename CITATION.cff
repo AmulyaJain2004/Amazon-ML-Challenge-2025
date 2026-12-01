@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this project, model, or associated features in your work, please cite this software and the relevant published Kaggle artifact."
+
+title: "Amazon ML Challenge 2025 — Smart Product Pricing"
+type: software
+
+authors:
+  - family-names: "Jain"
+    given-names: "Amulya"
+  - family-names: "Pokhriyal"
+    given-names: "Himanshu"
+  - family-names: "Verma"
+    given-names: "Narind"
+  - family-names: "Chanana"
+    given-names: "Naman"
+
+abstract: "Multimodal product-price prediction solution developed by Team Batch_Normalisation for Amazon ML Challenge 2025, combining an Attention BiLSTM text branch with engineered product features and ResNet image embeddings."
+
+date-released: 2025
+
+url: "https://github.com/Rishy-09/Amazon-ML-Challenge-2025"
+repository-code: "https://github.com/Rishy-09/Amazon-ML-Challenge-2025"
+
+license: MIT
+
+keywords:
+  - Amazon ML Challenge 2025
+  - product pricing
+  - multimodal learning
+  - BiLSTM
+  - attention
+  - ResNet
+  - regression
+  - PyTorch
+
+references:
+  - type: model
+    title: "Amazon Smart Pricing | Attention BiLSTM"
+    doi: "10.34740/kaggle/m/797557"
+    url: "https://www.kaggle.com/models/namanchanana/amazon-smart-pricing-attention-bilstm"
+
+  - type: dataset
+    title: "Amazon ML Challenge 2025 | ResNet Features"
+    doi: "10.34740/kaggle/dsv/13369040"
+    url: "https://www.kaggle.com/datasets/namanchanana/ml-data"
