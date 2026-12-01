@@ -145,6 +145,8 @@ This is a real PyTorch training checkpoint containing at least:
 
 The checkpoint is approximately **47 MB**.
 
+Published checkpoint: https://doi.org/10.34740/kaggle/m/797557
+
 The original checkpoint predates the repository modernization and is not fully self-describing: preprocessing vocabulary, feature schema, scaler and calibration parameters were not embedded in the checkpoint.
 
 For that reason, the original preprocessing pipeline should be preserved when reproducing inference.
@@ -223,6 +225,13 @@ The original challenge data contains:
 | `catalog_content` | Product catalog text                               |
 | `image_link`      | Product image URL                                  |
 | `price`           | Training target; absent from competition test data |
+
+
+**Kaggle Dataset:** Amazon ML Challenge 2025 | ResNet Features
+**Dataset DOI:** https://doi.org/10.34740/kaggle/dsv/13369040
+
+**Kaggle Model:** Amazon Smart Pricing | Attention BiLSTM
+**Model DOI:** https://doi.org/10.34740/kaggle/m/797557
 
 Precomputed ResNet embeddings and challenge data used by the solution are also maintained in the associated Kaggle dataset.
 
